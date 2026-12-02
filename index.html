@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Menyu</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: var(--tg-theme-bg-color, #ffffff);
+    --text: var(--tg-theme-text-color, #1c1c1e);
+    --hint: var(--tg-theme-hint-color, #8e8e93);
+    --btn: var(--tg-theme-button-color, #e8590c);
+    --btn-text: var(--tg-theme-button-text-color, #ffffff);
+    --card: var(--tg-theme-secondary-bg-color, #f2f2f7);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: -apple-system, system-ui, Roboto, sans-serif; padding-bottom: 90px; }
+  header { padding: 16px 16px 4px; font-size: 22px; font-weight: 700; }
+  .tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); display: flex; gap: 8px;
+          overflow-x: auto; padding: 10px 16px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; padding: 8px 14px; border-radius: 20px; background: var(--card);
+         font-size: 15px; font-weight: 600; border: 0; color: var(--text); }
+  .tab.active { background: var(--btn); color: var(--btn-text); }
+  .list { padding: 4px 16px; }
+  .item { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+          background: var(--card); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  .info { min-width: 0; }
+  .name { font-size: 16px; font-weight: 600; }
+  .price { font-size: 14px; color: var(--hint); margin-top: 3px; }
+  .ctrl { display: flex; align-items: center; gap: 10px; flex: none; }
+  .ctrl button { width: 36px; height: 36px; border-radius: 50%; border: 0; font-size: 22px;
+                 line-height: 1; background: var(--btn); color: var(--btn-text); }
+  .ctrl button.minus { background: var(--bg); color: var(--text); border: 1px solid var(--hint); }
+  .qty { min-width: 18px; text-align: center; font-weight: 700; font-size: 16px; }
+  #cartView { display: none; padding: 0 16px; }
+  #cartView h2 { margin: 16px 0 10px; font-size: 20px; }
+  .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; margin: 14px 0; }
+  label { display: block; font-size: 14px; color: var(--hint); margin: 12px 0 6px; }
+  input, textarea, select { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid transparent;
+         background: var(--card); color: var(--text); font-size: 16px; font-family: inherit; }
+  textarea { resize: none; height: 80px; }
+  .empty { text-align: center; color: var(--hint); padding: 30px 0; }
+</style>
+</head>
+<body>
+
+<div id="menuView">
+  <header>🍽 Menyu</header>
+  <div class="tabs" id="tabs"></div>
+  <div class="list" id="list"></div>
+</div>
+
+<div id="cartView">
+  <h2>🛒 Savat</h2>
+  <div id="cartItems"></div>
+  <div class="total"><span>Jami:</span><span id="cartTotal"></span></div>
+
+  <label for="type">Buyurtma turi</label>
+  <select id="type">
+    <option value="Olib ketish">Olib ketish</option>
+    <option value="Yetkazib berish">Yetkazib berish</option>
+  </select>
+
+  <label for="phone">Telefon raqamingiz</label>
+  <input id="phone" type="tel" placeholder="+998 90 123 45 67">
+
+  <label for="comment">Izoh / manzil (ixtiyoriy)</label>
+  <textarea id="comment" placeholder="Yetkazib berish manzili yoki istaklaringiz"></textarea>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+let MENU = [];
+let cart = {};          // { itemId: qty }
+let active = 0;
+let view = 'menu';
+
+const money = n => n.toLocaleString('ru-RU') + " so'm";
+const findItem = id => { for (const c of MENU) for (const i of c.items) if (i.id === id) return i; };
+const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+const total = () => Object.entries(cart).reduce((s, [id, q]) => s + findItem(id).price * q, 0);
+
+function change(id, d) {
+  const q = Math.max(0, Math.min(50, (cart[id] || 0) + d));
+  if (q === 0) delete cart[id]; else cart[id] = q;
+  if (tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+  render();
+}
+
+function ctrlHtml(id) {
+  const q = cart[id] || 0;
+  if (!q) return `<div class="ctrl"><button onclick="change('${id}',1)">+</button></div>`;
+  return `<div class="ctrl"><button class="minus" onclick="change('${id}',-1)">−</button>
+          <span class="qty">${q}</span><button onclick="change('${id}',1)">+</button></div>`;
+}
+
+function renderTabs() {
+  document.getElementById('tabs').innerHTML = MENU.map((c, i) =>
+    `<button class="tab ${i === active ? 'active' : ''}" onclick="active=${i};render()">${c.emoji} ${c.name}</button>`
+  ).join('');
+}
+
+function renderList() {
+  document.getElementById('list').innerHTML = MENU[active].items.map(it =>
+    `<div class="item"><div class="info"><div class="name">${it.name}</div>
+     <div class="price">${money(it.price)}</div></div>${ctrlHtml(it.id)}</div>`
+  ).join('');
+}
+
+function renderCart() {
+  const ids = Object.keys(cart);
+  document.getElementById('cartItems').innerHTML = ids.length ? ids.map(id => {
+    const it = findItem(id);
+    return `<div class="item"><div class="info"><div class="name">${it.name}</div>
+            <div class="price">${money(it.price)} × ${cart[id]} = ${money(it.price * cart[id])}</div></div>${ctrlHtml(id)}</div>`;
+  }).join('') : '<div class="empty">Savat bo\'sh</div>';
+  document.getElementById('cartTotal').textContent = money(total());
+}
+
+function updateButtons() {
+  if (view === 'menu') {
+    tg.BackButton.hide();
+    if (count()) { tg.MainButton.setText(`Savat • ${count()} ta • ${money(total())}`); tg.MainButton.show(); }
+    else tg.MainButton.hide();
+  } else {
+    tg.BackButton.show();
+    tg.MainButton.setText(`Buyurtma berish • ${money(total())}`);
+    tg.MainButton.show();
+  }
+}
+
+function render() {
+  if (view === 'cart' && !count()) view = 'menu';
+  document.getElementById('menuView').style.display = view === 'menu' ? 'block' : 'none';
+  document.getElementById('cartView').style.display = view === 'cart' ? 'block' : 'none';
+  if (view === 'menu') { renderTabs(); renderList(); } else renderCart();
+  updateButtons();
+}
+
+tg.MainButton.onClick(() => {
+  if (view === 'menu') { view = 'cart'; render(); window.scrollTo(0, 0); return; }
+  const phone = document.getElementById('phone').value.trim();
+  if (phone.replace(/\D/g, '').length < 9) { tg.showAlert('Iltimos, telefon raqamingizni kiriting.'); return; }
+  tg.sendData(JSON.stringify({
+    items: cart,
+    phone: phone,
+    type: document.getElementById('type').value,
+    comment: document.getElementById('comment').value.trim()
+  }));
+});
+tg.BackButton.onClick(() => { view = 'menu'; render(); });
+
+fetch('menu.json?v=' + Date.now())
+  .then(r => r.json())
+  .then(d => { MENU = d.categories; render(); })
+  .catch(() => { document.getElementById('list').innerHTML = '<div class="empty">Menyuni yuklab bo\'lmadi</div>'; });
+</script>
+</body>
+</html>
