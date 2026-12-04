@@ -1,0 +1,852 @@
+{
+ "title": "Menyu",
+ "categories": [
+  {
+   "name": "Lavash",
+   "bg": [
+    "#FFF1CC",
+    "#FFD98A"
+   ],
+   "emoji": "🌯",
+   "items": [
+    {
+     "id": "lv1",
+     "name": "Mini lavash mol go'shti",
+     "price": 33000,
+     "art": "lavash",
+     "meat": "beef",
+     "size": "mini",
+     "img": "lavash",
+     "ru": "Мини лаваш с говядиной"
+    },
+    {
+     "id": "lv2",
+     "name": "Mini lavash tovuq go'shti",
+     "price": 30000,
+     "art": "lavash",
+     "meat": "chicken",
+     "size": "mini",
+     "img": "lavash",
+     "ru": "Мини лаваш с курицей"
+    },
+    {
+     "id": "lv3",
+     "name": "Standart lavash mol go'shti",
+     "price": 37000,
+     "art": "lavash",
+     "meat": "beef",
+     "img": "lavash",
+     "ru": "Стандартный лаваш с говядиной"
+    },
+    {
+     "id": "lv4",
+     "name": "Standart lavash tovuq go'shti",
+     "price": 35000,
+     "art": "lavash",
+     "meat": "chicken",
+     "img": "lavash",
+     "ru": "Стандартный лаваш с курицей"
+    },
+    {
+     "id": "lv5",
+     "name": "Lavash chili",
+     "price": 39000,
+     "art": "lavash",
+     "meat": "beef",
+     "chili": true,
+     "img": "lavash",
+     "ru": "Лаваш острый"
+    },
+    {
+     "id": "lv6",
+     "name": "Lavash pishloqli",
+     "price": 42000,
+     "art": "lavash",
+     "meat": "beef",
+     "cheese": true,
+     "img": "lavash",
+     "ru": "Лаваш с сыром"
+    },
+    {
+     "id": "lv7",
+     "name": "Mini qazili lavash",
+     "price": 45000,
+     "art": "lavash",
+     "meat": "beef",
+     "size": "mini",
+     "qazi": true,
+     "img": "lavash",
+     "ru": "Мини лаваш с казы"
+    },
+    {
+     "id": "lv8",
+     "name": "Standart qazili lavash",
+     "price": 50000,
+     "art": "lavash",
+     "meat": "beef",
+     "qazi": true,
+     "img": "lavash",
+     "ru": "Стандартный лаваш с казы"
+    }
+   ],
+   "ru": "Лаваш"
+  },
+  {
+   "name": "Nonburger",
+   "bg": [
+    "#E4F6DD",
+    "#BDE8B0"
+   ],
+   "emoji": "🥙",
+   "items": [
+    {
+     "id": "nb1",
+     "name": "Nonburger mini",
+     "price": 30000,
+     "art": "nonburger",
+     "size": "mini",
+     "img": "nonburger",
+     "ru": "Нонбургер мини"
+    },
+    {
+     "id": "nb2",
+     "name": "Standart nonburger",
+     "price": 35000,
+     "art": "nonburger",
+     "img": "nonburger",
+     "ru": "Стандартный нонбургер"
+    },
+    {
+     "id": "nb3",
+     "name": "Nonburger chili",
+     "price": 37000,
+     "art": "nonburger",
+     "chili": true,
+     "img": "nonburger",
+     "ru": "Нонбургер острый"
+    },
+    {
+     "id": "nb4",
+     "name": "Nonburger pishloqli",
+     "price": 40000,
+     "art": "nonburger",
+     "cheese": true,
+     "img": "nonburger",
+     "ru": "Нонбургер с сыром"
+    },
+    {
+     "id": "nb5",
+     "name": "Qazili mini nonburger",
+     "price": 43000,
+     "art": "nonburger",
+     "size": "mini",
+     "qazi": true,
+     "img": "nonburger",
+     "ru": "Мини нонбургер с казы"
+    },
+    {
+     "id": "nb6",
+     "name": "Qazili standart nonburger",
+     "price": 48000,
+     "art": "nonburger",
+     "qazi": true,
+     "img": "nonburger",
+     "ru": "Стандартный нонбургер с казы"
+    }
+   ],
+   "ru": "Нонбургер"
+  },
+  {
+   "name": "Hot dog",
+   "bg": [
+    "#FFE4DF",
+    "#FFBFB5"
+   ],
+   "emoji": "🌭",
+   "items": [
+    {
+     "id": "hd1",
+     "name": "Oddiy hot dog",
+     "price": 12000,
+     "art": "hotdog",
+     "img": "hotdog",
+     "ru": "Обычный хот-дог"
+    },
+    {
+     "id": "hd2",
+     "name": "Dvoynoy hot dog",
+     "price": 15000,
+     "art": "hotdog",
+     "double": true,
+     "img": "hotdog",
+     "ru": "Двойной хот-дог"
+    },
+    {
+     "id": "hd3",
+     "name": "Canada oddiy hot dog",
+     "price": 16000,
+     "art": "hotdog",
+     "canada": true,
+     "img": "hotdog",
+     "ru": "Канада хот-дог"
+    },
+    {
+     "id": "hd4",
+     "name": "Canada dvoynoy hot dog",
+     "price": 20000,
+     "art": "hotdog",
+     "canada": true,
+     "double": true,
+     "img": "hotdog",
+     "ru": "Канада двойной хот-дог"
+    },
+    {
+     "id": "hd5",
+     "name": "Big hot dog",
+     "price": 20000,
+     "art": "hotdog",
+     "big": true,
+     "img": "hotdog",
+     "ru": "Биг хот-дог"
+    },
+    {
+     "id": "hd6",
+     "name": "Go'shtli hot dog",
+     "price": 26000,
+     "art": "hotdog",
+     "meat": true,
+     "img": "hotdog",
+     "ru": "Хот-дог с мясом"
+    },
+    {
+     "id": "hd7",
+     "name": "Go'shtli big hot dog",
+     "price": 32000,
+     "art": "hotdog",
+     "meat": true,
+     "big": true,
+     "img": "hotdog",
+     "ru": "Биг хот-дог с мясом"
+    },
+    {
+     "id": "hd8",
+     "name": "Hagi",
+     "price": 27000,
+     "art": "hotdog",
+     "hagi": true,
+     "img": "hotdog",
+     "ru": "Хаги"
+    },
+    {
+     "id": "hd9",
+     "name": "Hagi big",
+     "price": 35000,
+     "art": "hotdog",
+     "hagi": true,
+     "big": true,
+     "img": "hotdog",
+     "ru": "Хаги биг"
+    }
+   ],
+   "ru": "Хот-дог"
+  },
+  {
+   "name": "Burger",
+   "bg": [
+    "#FFEBD3",
+    "#FFCB94"
+   ],
+   "emoji": "🍔",
+   "items": [
+    {
+     "id": "bg1",
+     "name": "Standart burger",
+     "price": 32000,
+     "art": "burger",
+     "img": "burger1",
+     "ru": "Стандартный бургер"
+    },
+    {
+     "id": "bg2",
+     "name": "Burger chili",
+     "price": 34000,
+     "art": "burger",
+     "chili": true,
+     "img": "burger1",
+     "ru": "Бургер острый"
+    },
+    {
+     "id": "bg3",
+     "name": "Double burger",
+     "price": 43000,
+     "art": "burger",
+     "double": true,
+     "img": "burger1",
+     "ru": "Дабл бургер"
+    },
+    {
+     "id": "bg4",
+     "name": "Double chili",
+     "price": 45000,
+     "art": "burger",
+     "double": true,
+     "chili": true,
+     "img": "burger1",
+     "ru": "Дабл острый"
+    },
+    {
+     "id": "bg5",
+     "name": "Cheeseburger",
+     "price": 37000,
+     "art": "burger",
+     "cheese": true,
+     "img": "burger2",
+     "ru": "Чизбургер"
+    },
+    {
+     "id": "bg6",
+     "name": "Double cheese",
+     "price": 47000,
+     "art": "burger",
+     "double": true,
+     "cheese": true,
+     "img": "burger2",
+     "ru": "Дабл чиз"
+    }
+   ],
+   "ru": "Бургер"
+  },
+  {
+   "name": "Shirinliklar",
+   "bg": [
+    "#FFE6F2",
+    "#FFC2DD"
+   ],
+   "emoji": "🍰",
+   "items": [
+    {
+     "id": "sh1",
+     "name": "Sutli shirinlik",
+     "price": 13000,
+     "img": "cake1",
+     "cover": true,
+     "ru": "Молочный десерт"
+    },
+    {
+     "id": "sh2",
+     "name": "Shirinlik Negr",
+     "price": 10000,
+     "img": "cake2",
+     "cover": true,
+     "ru": "Шоколадный десерт"
+    },
+    {
+     "id": "sh3",
+     "name": "Shirinlik Tog'",
+     "price": 15000,
+     "art": "cake",
+     "ru": "Десерт «Горный»"
+    }
+   ],
+   "ru": "Десерты"
+  },
+  {
+   "name": "Tandir Tovuq",
+   "bg": [
+    "#FFF0D6",
+    "#FFD39A"
+   ],
+   "emoji": "🍗",
+   "items": [
+    {
+     "id": "td1",
+     "name": "Tandir tovuq (butun)",
+     "price": 60000,
+     "img": "tandir",
+     "cover": true,
+     "ru": "Тандырная курица (целая)"
+    }
+   ],
+   "ru": "Тандыр-курица"
+  },
+  {
+   "name": "Ichimliklar",
+   "bg": [
+    "#E1F1FF",
+    "#BBDCFF"
+   ],
+   "emoji": "🥤",
+   "items": [
+    {
+     "id": "cc1",
+     "name": "Cola 0.5 L",
+     "price": 8000,
+     "img": "cola",
+     "badge": "0.5 L",
+     "ru": "Кола 0.5 л"
+    },
+    {
+     "id": "cc2",
+     "name": "Cola 1 L",
+     "price": 12000,
+     "img": "cola",
+     "badge": "1 L",
+     "ru": "Кола 1 л"
+    },
+    {
+     "id": "cc3",
+     "name": "Cola 1.5 L",
+     "price": 16000,
+     "img": "cola",
+     "badge": "1.5 L",
+     "ru": "Кола 1.5 л"
+    },
+    {
+     "id": "cc4",
+     "name": "Cola 2 L",
+     "price": 20000,
+     "img": "cola",
+     "badge": "2 L",
+     "ru": "Кола 2 л"
+    },
+    {
+     "id": "fa1",
+     "name": "Fanta 0.5 L",
+     "price": 8000,
+     "img": "fanta",
+     "badge": "0.5 L",
+     "ru": "Фанта 0.5 л"
+    },
+    {
+     "id": "fa2",
+     "name": "Fanta 1 L",
+     "price": 12000,
+     "img": "fanta",
+     "badge": "1 L",
+     "ru": "Фанта 1 л"
+    },
+    {
+     "id": "fa3",
+     "name": "Fanta 1.5 L",
+     "price": 16000,
+     "img": "fanta",
+     "badge": "1.5 L",
+     "ru": "Фанта 1.5 л"
+    },
+    {
+     "id": "fa4",
+     "name": "Fanta 2 L",
+     "price": 20000,
+     "img": "fanta",
+     "badge": "2 L",
+     "ru": "Фанта 2 л"
+    },
+    {
+     "id": "pp1",
+     "name": "Pepsi 0.5 L",
+     "price": 8000,
+     "img": "pepsi",
+     "badge": "0.5 L",
+     "ru": "Пепси 0.5 л"
+    },
+    {
+     "id": "pp2",
+     "name": "Pepsi 1 L",
+     "price": 12000,
+     "img": "pepsi",
+     "badge": "1 L",
+     "ru": "Пепси 1 л"
+    },
+    {
+     "id": "pp3",
+     "name": "Pepsi 1.5 L",
+     "price": 16000,
+     "img": "pepsi",
+     "badge": "1.5 L",
+     "ru": "Пепси 1.5 л"
+    },
+    {
+     "id": "pp4",
+     "name": "Pepsi 2 L",
+     "price": 20000,
+     "img": "pepsi",
+     "badge": "2 L",
+     "ru": "Пепси 2 л"
+    },
+    {
+     "id": "li1",
+     "name": "Lipton 0.5 L malina",
+     "price": 8000,
+     "art": "bottle",
+     "color": "#d9506e",
+     "cap": "#c2185b",
+     "label": "#c2185b",
+     "vol": 0.5,
+     "tc": "#fff",
+     "ru": "Липтон 0.5 л малина"
+    },
+    {
+     "id": "li2",
+     "name": "Lipton 0.5 L limon",
+     "price": 8000,
+     "art": "bottle",
+     "color": "#ecd24c",
+     "cap": "#e0b400",
+     "label": "#c79a00",
+     "vol": 0.5,
+     "tc": "#fff",
+     "ru": "Липтон 0.5 л лимон"
+    },
+    {
+     "id": "li3",
+     "name": "Lipton 0.5 L shaftoli",
+     "price": 8000,
+     "art": "bottle",
+     "color": "#f4a861",
+     "cap": "#ef8a3c",
+     "label": "#d96f1f",
+     "vol": 0.5,
+     "tc": "#fff",
+     "ru": "Липтон 0.5 л персик"
+    },
+    {
+     "id": "li4",
+     "name": "Lipton 1 L malina",
+     "price": 12000,
+     "art": "bottle",
+     "color": "#d9506e",
+     "cap": "#c2185b",
+     "label": "#c2185b",
+     "vol": 1,
+     "tc": "#fff",
+     "ru": "Липтон 1 л малина"
+    },
+    {
+     "id": "li5",
+     "name": "Lipton 1 L limon",
+     "price": 12000,
+     "art": "bottle",
+     "color": "#ecd24c",
+     "cap": "#e0b400",
+     "label": "#c79a00",
+     "vol": 1,
+     "tc": "#fff",
+     "ru": "Липтон 1 л лимон"
+    },
+    {
+     "id": "at1",
+     "name": "Ays Tea 0.5 L shaftoli",
+     "price": 7000,
+     "art": "bottle",
+     "color": "#f4a861",
+     "cap": "#ef8a3c",
+     "label": "#2e7d32",
+     "vol": 0.5,
+     "tc": "#fff",
+     "ru": "Айс Ти 0.5 л персик"
+    },
+    {
+     "id": "at2",
+     "name": "Ays Tea 0.5 L o'rmon mevalari",
+     "price": 7000,
+     "art": "bottle",
+     "color": "#8e4a9e",
+     "cap": "#6a1b9a",
+     "label": "#2e7d32",
+     "vol": 0.5,
+     "tc": "#fff",
+     "ru": "Айс Ти 0.5 л лесные ягоды"
+    },
+    {
+     "id": "at3",
+     "name": "Ays Tea 1 L shaftoli",
+     "price": 12000,
+     "art": "bottle",
+     "color": "#f4a861",
+     "cap": "#ef8a3c",
+     "label": "#2e7d32",
+     "vol": 1,
+     "tc": "#fff",
+     "ru": "Айс Ти 1 л персик"
+    },
+    {
+     "id": "at4",
+     "name": "Ays Tea 1 L o'rmon mevalari",
+     "price": 12000,
+     "art": "bottle",
+     "color": "#8e4a9e",
+     "cap": "#6a1b9a",
+     "label": "#2e7d32",
+     "vol": 1,
+     "tc": "#fff",
+     "ru": "Айс Ти 1 л лесные ягоды"
+    },
+    {
+     "id": "en1",
+     "name": "Adrenalin 499 ml",
+     "price": 16000,
+     "img": "adrenalin",
+     "badge": "499 ml",
+     "ru": "Адреналин 499 мл"
+    },
+    {
+     "id": "en2",
+     "name": "Flash 450 ml",
+     "price": 12000,
+     "img": "flash",
+     "badge": "450 ml",
+     "ru": "Флэш 450 мл"
+    },
+    {
+     "id": "en3",
+     "name": "Gorilla 450 ml",
+     "price": 13000,
+     "img": "gorilla",
+     "badge": "450 ml",
+     "ru": "Горилла 450 мл"
+    },
+    {
+     "id": "en4",
+     "name": "18+ 450 ml",
+     "price": 12000,
+     "img": "plus18",
+     "badge": "450 ml",
+     "ru": "18+ 450 мл"
+    },
+    {
+     "id": "sk1",
+     "name": "Sok Bliss ananas",
+     "price": 20000,
+     "img": "bliss",
+     "ru": "Сок Блисс ананас"
+    },
+    {
+     "id": "sk2",
+     "name": "Sok Bliss apelsin",
+     "price": 15000,
+     "art": "box",
+     "color": "#f08a1c",
+     "fruit": "#f59f00",
+     "ru": "Сок Блисс апельсин"
+    },
+    {
+     "id": "sk3",
+     "name": "Sok Bliss olma",
+     "price": 15000,
+     "art": "box",
+     "color": "#6fbf3f",
+     "fruit": "#d94141",
+     "ru": "Сок Блисс яблоко"
+    },
+    {
+     "id": "ch1",
+     "name": "Ko'k choy",
+     "price": 5000,
+     "color": "#b5c95a",
+     "ru": "Зелёный чай",
+     "img": "tea_green"
+    },
+    {
+     "id": "ch2",
+     "name": "Qora choy",
+     "price": 5000,
+     "color": "#7a3b0f",
+     "ru": "Чёрный чай",
+     "img": "tea_black"
+    },
+    {
+     "id": "ch3",
+     "name": "Malinali choy",
+     "price": 10000,
+     "color": "#a8323f",
+     "berry": true,
+     "ru": "Малиновый чай",
+     "img": "tea_berry"
+    },
+    {
+     "id": "ch4",
+     "name": "Limonli choy",
+     "price": 10000,
+     "art": "cup",
+     "color": "#c98a2b",
+     "lemon": true,
+     "ru": "Лимонный чай"
+    },
+    {
+     "id": "cf1",
+     "name": "Sutli qahva",
+     "price": 10000,
+     "art": "cup",
+     "color": "#8a5a3a",
+     "milk": true,
+     "ru": "Кофе с молоком"
+    },
+    {
+     "id": "cf2",
+     "name": "Qora qahva",
+     "price": 10000,
+     "art": "cup",
+     "color": "#3b2316",
+     "ru": "Чёрный кофе"
+    }
+   ],
+   "ru": "Напитки"
+  },
+  {
+   "name": "Salatlar",
+   "bg": [
+    "#E6F8E0",
+    "#B9EBB0"
+   ],
+   "emoji": "🥗",
+   "items": [
+    {
+     "id": "sl1",
+     "name": "Salat svejiy",
+     "price": 13000,
+     "art": "salad",
+     "ru": "Салат свежий"
+    }
+   ],
+   "ru": "Салаты"
+  },
+  {
+   "name": "Sneklar",
+   "bg": [
+    "#FFF6D0",
+    "#FFE08A"
+   ],
+   "emoji": "🍿",
+   "items": [
+    {
+     "id": "sn1",
+     "name": "Keshu",
+     "price": 8000,
+     "art": "bag",
+     "color": "#d9a066",
+     "tag": "KESHU",
+     "tagColor": "#8a4b12",
+     "ru": "Кешью"
+    },
+    {
+     "id": "sn2",
+     "name": "Handon pista",
+     "price": 8000,
+     "art": "bag",
+     "color": "#5aa84a",
+     "tag": "PISTA",
+     "tagColor": "#2e6b22",
+     "ru": "Фисташки Хандон"
+    },
+    {
+     "id": "sn3",
+     "name": "Qurt qaymoqli",
+     "price": 10000,
+     "art": "bag",
+     "color": "#f2e3b3",
+     "dark": "rgba(120,90,20,.25)",
+     "tag": "QURT",
+     "tagColor": "#8a6a14",
+     "ru": "Курт сливочный"
+    },
+    {
+     "id": "sn4",
+     "name": "Orbit yalpizli",
+     "price": 5000,
+     "art": "gum",
+     "color": "#2fa86a",
+     "tag": "ORBIT",
+     "ru": "Орбит мятный"
+    },
+    {
+     "id": "sn5",
+     "name": "Cheers chips kichik",
+     "price": 5000,
+     "img": "cheers",
+     "badge": "kichik",
+     "ru": "Чипсы Cheers маленькие"
+    },
+    {
+     "id": "sn6",
+     "name": "Cheers chips o'rtacha",
+     "price": 12000,
+     "img": "cheers",
+     "badge": "o'rtacha",
+     "ru": "Чипсы Cheers средние"
+    },
+    {
+     "id": "sn7",
+     "name": "Cheers chips katta",
+     "price": 20000,
+     "img": "cheers",
+     "badge": "katta",
+     "ru": "Чипсы Cheers большие"
+    },
+    {
+     "id": "sn8",
+     "name": "Snickers",
+     "price": 12000,
+     "img": "snickers",
+     "ru": "Snickers"
+    },
+    {
+     "id": "sn9",
+     "name": "Twix",
+     "price": 12000,
+     "art": "bar",
+     "color": "#c8901c",
+     "accent": "#d62828",
+     "tag": "TWIX",
+     "tagColor": "#8a5a0a",
+     "ru": "Twix"
+    },
+    {
+     "id": "sn10",
+     "name": "Bounty",
+     "price": 12000,
+     "art": "bar",
+     "color": "#1d5fb4",
+     "accent": "#e5483b",
+     "tag": "BOUNTY",
+     "tagColor": "#1d5fb4",
+     "ru": "Bounty"
+    }
+   ],
+   "ru": "Снеки"
+  },
+  {
+   "name": "Souslar",
+   "bg": [
+    "#FFE3E0",
+    "#FFB8B0"
+   ],
+   "emoji": "🥫",
+   "items": [
+    {
+     "id": "so1",
+     "name": "Ketchup",
+     "price": 3000,
+     "art": "sauce",
+     "color": "#d62828",
+     "cap": "#b71c1c",
+     "tag": "KETCHUP",
+     "tagColor": "#b71c1c",
+     "ru": "Кетчуп"
+    },
+    {
+     "id": "so2",
+     "name": "Chesnochniy sous",
+     "price": 3000,
+     "art": "sauce",
+     "color": "#f3ecd2",
+     "cap": "#e0c870",
+     "tag": "SARIMSOQ",
+     "tagColor": "#8a7a2a",
+     "ru": "Чесночный соус"
+    }
+   ],
+   "ru": "Соусы"
+  }
+ ],
+ "title_ru": "Меню"
+}
